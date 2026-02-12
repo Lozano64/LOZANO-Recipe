@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Recipes</title>
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+background:#f7f7f7;
+}
+
+header{
+background:#a3492d;
+color:white;
+text-align:center;
+padding:5px;
+}
+
+nav{
+background:white;
+text-align:center;
+padding:15px;
+position:sticky;
+top:0;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+nav a{
+margin:15px;
+text-decoration:none;
+color:#a3492d;
+font-weight:bold;
+}
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+padding:10px;
+width:70%;
+max-width:400px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+width:300px;
+border-radius:12px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+box-shadow:0 0 50px 0px rgb(181, 75, 22);
+}
+
+.card h3{
+padding:10px;
+}
+
+.info{
+display:flex;
+justify-content:space-around;
+background:#f4e3d4;
+padding:10px;
+}
+
+.contact{
+max-width:600px;
+margin:auto;
+padding:20px;
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+background:#a3492d;
+color:white;
+border-radius:6px;
+border:none;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+footer{
+background:#a3492d;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+}
+
+.popup:target{
+opacity:1;
+pointer-events:auto;
+}
+
+.popup-content{
+background:white;
+padding:20px;
+width:90%;
+max-width:500px;
+border-radius:15px;
+max-height:80vh;
+overflow-y:auto;
+position:relative;
+}
+
+.close-btn{
+position:absolute;
+top:10px;
+right:15px;
+text-decoration:none;
+font-size:22px;
+color:#a3492d;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#">Home</a>
+<a href="#recipes">Recipes</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<header>
+<h1>🍴 Filipino Food Cravings (FFC)</h1>
+<p>Simple Filipino Food Cravings but Peaceful to Eat</p>
+</header>
+
+<div class="search">
+<input type="text" placeholder="Search recipe...">
+</div>
+
+<section id="recipes" class="container">
+
+<a href="#adobo" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="chicken adobo.jpg">
+<h3>Chicken Adobo</h3>
+<div class="info"><span>15m</span><span>40m</span><span>4</span></div>
+</div>
+</a>
+  
+<a href="#tikoy" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="tikoy.jpg">
+<h3>Tikoy</h3>
+<div class="info"><span>15m</span><span>1hr</span><span>6</span></div>
+</div>
+</a>
+
+<a href="#pineapple" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="Pineapple Hurricane.png">
+<h3>Pineapple Hurricane</h3>
+<div class="info"><span>3m</span><span>3m</span><span>1</span></div>
+</div>
+</a>
+
+<a href="#tokwa" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="adobong tokwa.jpg">
+<h3>Adobong Tokwa</h3>
+<div class="info"><span>10m</span><span>25m</span><span>3</span></div>
+</div>
+</a>
+
+<a href="#sapin" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="sapin sapin.webp">
+<h3>Sapin-Sapin</h3>
+<div class="info"><span>20m</span><span>45m</span><span>6</span></div>
+</div>
+</a>
+
+<a href="#strawberry" style="text-decoration:none;color:inherit;">
+<div class="card">
+<img src="Strawberry Daiquiri.png">
+<h3>Strawberry Daiquiri</h3>
+<div class="info"><span>5m</span><span>5m</span><span>4</span></div>
+</div>
+</a>
+
+</section>
+
+<div id="adobo" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Chicken Adobo</h2>
+<ul>
+<li>Chicken</li>
+<li>Soy sauce</li>
+<li>Vinegar</li>
+<li>Garlic</li>
+<li>Bay leaves</li>
+</ul>
+<ol>
+<h2>Procedure</h2>
+<li>Marinate chicken.</li>
+<li>Simmer with marinade.</li>
+<li>Add vinegar.</li>
+<li>Cook until thick.</li>
+</ol>
+</div>
+</div>
+
+<div id="tikoy" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Tikoy</h2>
+<ul>
+<li>Glutinous rice flour</li>
+<li>Brown sugar</li>
+<li>Water</li>
+</ul>
+<ol>
+<h2>Procedure</h2>
+<li>Mix ingredients.</li>
+<li>Steam until firm.</li>
+<li>Cool before slicing.</li>
+</ol>
+</div>
+</div>
+
+<div id="sapin" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Sapin-Sapin</h2>
+<ul>
+<li>Rice flour</li>
+<li>Coconut milk</li>
+<li>Sugar</li>
+</ul>
+<ol>
+<h2>Procedure</h2> 
+<li>Mix ingredients.</li>
+<li>Color layers.</li>
+<li>Steam layers.</li>
+</ol>
+</div>
+</div>
+
+<div id="tokwa" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Adobong Tokwa</h2>
+<ul>
+<li>Tokwa</li>
+<li>Soy sauce</li>
+<li>Vinegar</li>
+</ul>
+<ol>
+<h2>Procedure</h2>  
+<li>Fry tokwa.</li>
+<li>Add sauce.</li>
+<li>Simmer.</li>
+</ol>
+</div>
+</div>
+
+<div id="pineapple" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Pineapple Hurricane</h2>
+<ul>
+<li>1 (1.5 fluid ounce) jigger amaretto liqueur</li>
+<li>1 fluid ounce light rum</li>
+<li>1 fluid ounce dark rum</li>
+<li>6 fluid ounces orange juice</li>
+<li>6 fluid ounces pineapple juice</li>
+<li>1 teaspoon lemon juice</li>
+<li>1 dash grenadine syrup</li>
+<li>1 orange, sliced into rounds</li>
+<il>1 maraschino cherry</li>
+</ul>
+<ol>
+<h2>Procedure</h2>
+<li>
+Fill a 16 ounce glass with ice. Pour in amaretto, light rum and dark rum. Pour in orange juice, pineapple juice, and lemon juice. Stir, then top with a dash of grenadine and garnish with an orange slice and a cherry.
+</li>
+</ol>
+</div>
+</div>
+
+<div id="strawberry" class="popup">
+<div class="popup-content">
+<a href="#" class="close-btn">✖</a>
+<h2>Strawberry Daiquiri</h2>
+<ul>
+<li>1 lime wedge (optional)</li>
+<li>freeze-dried strawberry powder (optional)</li>
+<li>1 (14 ounce) package frozen sliced strawberries</li>
+<li>2 cups ice cubes</li>
+<li>1/2 cup white rum</li>
+<li>1/2 cup white sugar</li>
+<li>1/2 cup fresh lime juice</li>
+<li>fresh strawberries, for garnish</li>
+</ul>
+<ol>
+<h2>Procedure</h2>
+<li>If you like, wipe rim of hurricane glasses with lime wedge. Dip rim into freeze-dried strawberry powder. Blend frozen sliced strawberries, ice cubes, white rum, sugar, and lime juice in a blender until smooth,</li>
+</ol>
+</div>
+</div>
+
+<section id="contact" class="contact">
+<h2>Order / Contact Us</h2>
+<form>
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Contact#" required>
+<input type="text" placeholder="Address" required>
+<button type="submit">Send</button>
+</form>
+</section>
+
+<footer>
+<p>©All Reserved 2026 @ by: Cornelio Sebastian Lozano</p>
+</footer>
+
+</body>
+</html>
